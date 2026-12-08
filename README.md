@@ -26,7 +26,11 @@ codes stay in the official app.
 
 - **Bar widget** (`BarWidget.qml`, plugin `meviusisback.ente-auth`): icon
   button, click = toggle, state probed every 2 s. It never touches secrets: it
-  only reads `VISIBLE=0/1` and never logs raw output.
+  only reads `VISIBLE=0/1` and never logs raw output. While the dropdown is
+  shown, a dash under the slot marks it and the icon takes an accent tint
+  derived for the bar surface (`ActiveMark.js`) instead of sitting at ~1.2:1
+  with the raw theme accent on a pale bar. On a clear bar that tint falls back
+  to the bar ink and the dash carries the state.
 - **Dropdown on a special workspace**: the Ente Auth window lives hidden and
   appears as an overlay when you call it, from any workspace.
 - **Global keybind `SUPER + E`** → `~/.local/bin/ente-auth-dropdown toggle`
@@ -108,7 +112,21 @@ Then place the widget: `omarchy bar put meviusisback.ente-auth --section right`.
 
 - Bar widget (`BarWidget.qml`, plugin `meviusisback.ente-auth`): icon button,
   click = toggle, state probed every 2 s. It never touches secrets: it only
-  reads `VISIBLE=0/1` and never logs raw output.
+  reads `VISIBLE=0/1` and never logs raw output. The slot draws with the bar's
+  own ink (`bar.barForeground`, inherited from `WidgetButton`), never the theme
+  text. The shown state is carried by a dash under the slot (the bar's
+  open-panel mark) plus an accent tint derived at runtime by `ActiveMark.js`:
+  the accent keeps its hue but is mixed toward the bar ink until it holds
+  4.5:1 on the surface it is drawn on. On a **clear** bar (`bar.transparent`, or
+  a background alpha under 1) the surface is the wallpaper, which a plugin
+  cannot sample, so the mark falls back to the bar ink and the dash carries the
+  state. A **glassy** bar is not detectable that way — the bar still reports an
+  opaque background — so the tint there is computed against the theme's bar
+  colour and can be wrong over the wallpaper; the dash marks the shown state
+  all the same. `ActiveMark.js` is a shared reference file pinned by hash in
+  other repositories, so its own header comment still describes clear and
+  glassy bars as one case; this bullet and the comment on `barSurface` in
+  `BarWidget.qml` carry the current rule.
 - `hypr/ente-auth.lua` — window rule: the `io.ente.auth` class goes to
   `special:ente-auth`, floating, centered under the bar (70% width x 50%
   monitor height). The same file starts the auto-close watcher at Hyprland
