@@ -3,11 +3,11 @@
   "schemaVersion": 1,
   "id": "meviusisback.ente-auth",
   "name": "Ente Auth dropdown",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "author": "meviusisback",
   "license": "MIT",
   "repository": "https://github.com/meviusisback/omarchy-ente-auth-dropdown",
-  "description": "Real Ente Auth desktop app as a dropdown overlay: bar lock icon plus toggle on a special workspace (the SUPER+E keybind is installed by install.sh, no code reads a keybind default). Auto-close and best-effort focus restore when a code is picked need wl-clipboard and one install.sh run. Login, E2EE sync and codes stay inside Ente Auth.",
+  "description": "Real Ente Auth desktop app as a dropdown overlay: bar lock icon plus toggle on a special workspace (the SUPER+E keybind is installed by install.sh, no code reads a keybind default). The bar icon draws with the bar's own ink and carries the shown state with a dash plus an accent tint derived for the bar surface, so it stays legible on clear, glassy and opaque bars. Auto-close and best-effort focus restore when a code is picked need wl-clipboard and one install.sh run. Login, E2EE sync and codes stay inside Ente Auth.",
   "kinds": [
     "bar-widget"
   ],

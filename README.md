@@ -26,7 +26,11 @@ codes stay in the official app.
 
 - **Bar widget** (`BarWidget.qml`, plugin `meviusisback.ente-auth`): icon
   button, click = toggle, state probed every 2 s. It never touches secrets: it
-  only reads `VISIBLE=0/1` and never logs raw output.
+  only reads `VISIBLE=0/1` and never logs raw output. While the dropdown is
+  shown, a dash under the slot marks it and the icon takes an accent tint
+  derived for the bar surface (`ActiveMark.js`), so the shown state stays
+  legible on a clear or pale bar instead of sitting at ~1.2:1 with the raw
+  theme accent.
 - **Dropdown on a special workspace**: the Ente Auth window lives hidden and
   appears as an overlay when you call it, from any workspace.
 - **Global keybind `SUPER + E`** → `~/.local/bin/ente-auth-dropdown toggle`
@@ -108,7 +112,14 @@ Then place the widget: `omarchy bar put meviusisback.ente-auth --section right`.
 
 - Bar widget (`BarWidget.qml`, plugin `meviusisback.ente-auth`): icon button,
   click = toggle, state probed every 2 s. It never touches secrets: it only
-  reads `VISIBLE=0/1` and never logs raw output.
+  reads `VISIBLE=0/1` and never logs raw output. The slot draws with the bar's
+  own ink (`bar.barForeground`, inherited from `WidgetButton`), never the theme
+  text. The shown state is carried by a dash under the slot (the bar's
+  open-panel mark) plus an accent tint derived at runtime by `ActiveMark.js`:
+  the accent keeps its hue but is mixed toward the bar ink until it holds
+  4.5:1 on the surface it is drawn on. A clear or glassy bar has no surface
+  the plugin can name, so there the mark is the bar ink and the dash carries
+  the state.
 - `hypr/ente-auth.lua` — window rule: the `io.ente.auth` class goes to
   `special:ente-auth`, floating, centered under the bar (70% width x 50%
   monitor height). The same file starts the auto-close watcher at Hyprland
