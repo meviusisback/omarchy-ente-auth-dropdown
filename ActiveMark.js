@@ -3,13 +3,12 @@
 // Active mark colour for a bar widget.
 //
 // The theme accent is chosen against the theme's own background (theme
-// colors.toml), not against the bar it is drawn on, so on a clear bar, or over a
-// pale one, it can sit within a hair of the surface — Frost's #9bb0c2 over a
-// pale #8a9bab strip is 1.28:1, the shown state being the invisible one. The bar
-// ink is the one bar colour adapted to what the bar is drawn over
-// (Ui/PluginBarApi.qml:15). So the mark keeps the accent's hue and walks it
-// toward the ink until it holds the contrast floor on the surface it is actually
-// drawn on.
+// colors.toml), not against the bar it is drawn on, so on a clear or glassy bar
+// it can sit within a hair of the surface — Frost's #9bb0c2 over a pale #8a9bab
+// strip is 1.28:1, the shown state being the invisible one. The bar ink is the
+// one bar colour adapted to what the bar is drawn over (Ui/PluginBarApi.qml:15).
+// So the mark keeps the accent's hue and walks it toward the ink until it holds
+// the contrast floor on the surface it is actually drawn on.
 
 // The floor a state colour has to hold where it is drawn.
 var CONTRAST_FLOOR = 4.5
@@ -39,16 +38,12 @@ function mix(a, b, t) {
   return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t)
 }
 
-// `surface` is the colour behind the slot. An alpha below 1 is not a surface:
-// the plugin cannot sample what the bar is drawn over (a clear bar hands over
-// "transparent", a theme's translucent background hands over its alpha). The ink
-// is then the answer — it is the colour the shell adapted to that surface — and
-// the caller carries the state with a shape as well, never by colour alone.
-//
-// A glassy bar does NOT reach this branch: it reports the theme's opaque
-// background (Ui/PluginBarApi.qml:24 has no glass flag), so a caller that trusts
-// that colour computes against a surface the bar never draws. That is the known
-// residue, and it is why the shape cue exists for every case, not just this one.
+// `surface` is the colour behind the slot. A surface with an alpha below 1 is
+// not a surface at all: a clear bar draws over the wallpaper and a glassy one
+// blends with it, and the facade exposes neither, so no mix can be checked
+// against what is really there. The ink is then the answer — it is the colour
+// the shell adapted to that surface — and the caller carries the state with a
+// shape as well, never by colour alone.
 function derive(accent, ink, surface) {
   if (!accent || !ink || !surface || surface.a < 1) return ink
   for (var step = 0; step <= MIX_STEPS; step++) {
