@@ -123,7 +123,10 @@ Then place the widget: `omarchy bar put meviusisback.ente-auth --section right`.
   state. A **glassy** bar is not detectable that way — the bar still reports an
   opaque background — so the tint there is computed against the theme's bar
   colour and can be wrong over the wallpaper; the dash marks the shown state
-  all the same.
+  all the same. `ActiveMark.js` is a shared reference file pinned by hash in
+  other repositories, so its own header comment still describes clear and
+  glassy bars as one case; this bullet and the comment on `barSurface` in
+  `BarWidget.qml` carry the current rule.
 - `hypr/ente-auth.lua` — window rule: the `io.ente.auth` class goes to
   `special:ente-auth`, floating, centered under the bar (70% width x 50%
   monitor height). The same file starts the auto-close watcher at Hyprland
